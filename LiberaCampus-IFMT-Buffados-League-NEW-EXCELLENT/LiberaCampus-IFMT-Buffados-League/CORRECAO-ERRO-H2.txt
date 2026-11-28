@@ -1,0 +1,26 @@
+CORRECAO DA CONFIGURACAO H2
+==========================
+
+O pacote anterior podia falhar ao inicializar o EntityManagerFactory durante
+os testes, porque a configuracao de teste herdava o banco H2 em arquivo usado
+pela aplicacao. O Hibernate nao conseguia obter os metadados JDBC para inferir
+o dialeto do banco.
+
+Nesta versao:
+- os testes usam H2 em memoria (jdbc:h2:mem:liberacampus-test);
+- os testes definem explicitamente o dialeto H2;
+- a aplicacao continua usando H2 persistente em arquivo na pasta ./data;
+- a URL padrao do H2 em arquivo foi simplificada, removendo AUTO_SERVER e
+  MODE=PostgreSQL, que nao sao necessarios para a demonstracao local de um
+  unico processo.
+
+Como aplicar:
+1. Extraia este ZIP em uma NOVA pasta.
+2. No IntelliJ, abra a pasta que contem o pom.xml.
+3. Aceite/importe o projeto Maven e aguarde a sincronizacao.
+4. Execute Lifecycle > clean.
+5. Execute Lifecycle > test.
+6. Se o teste passar, execute Plugins > spring-boot > spring-boot:run.
+
+A configuracao da aplicacao e a dos testes estao separadas: o banco de testes
+e descartavel, enquanto o banco local da aplicacao permanece em ./data.
